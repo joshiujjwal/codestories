@@ -187,9 +187,16 @@
       <div id="systemExtra" class="system-extra"><span>Bonus story: trace how an image-feed read handles metadata cache &amp; CDN hits.</span><button id="startSystem" class="quiet-button" aria-label="Read the system story">Two Couriers: Image-feed system story →</button></div>
     </main>
     <footer>
+      <details id="analyticsControls" hidden>
+        <summary>Optional page-view analytics</summary>
+        <p>Analytics is off unless you opt in here, and your choice resets on reload. Google Analytics receives a page view and browser/network information, using session cookies. We do not send your notes, answers, searches, lesson progress, URL parameters, or link destinations. Advertising features are disabled. Browser Do Not Track and Global Privacy Control disable this option.</p>
+        <label><input id="analyticsConsent" type="checkbox" autocomplete="off" /> Allow Google Analytics for this page</label>
+        <p id="analyticsStatus" role="status">Analytics is off.</p>
+      </details>
       <details id="credits"><summary>Sources & credits</summary><p>Original notes, examples, diagrams, and algorithm code. Inspired by independent resources, without affiliation or endorsement.</p><div id="sourceList"></div><p>Problem membership follows the public DesignGurus LeetCode 75 list; direct official verification was blocked. NeetCode’s playlist is supplemental <b>Blind 75</b> material, not the same problem set.</p></details>
     </footer>
     <div id="toast" role="status" class="toast"></div>
     <script type="module" src="script.js"></script>
+    <script type="module" src="js/analytics.js"></script>
   </body>
 </html>

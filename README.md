@@ -51,6 +51,21 @@ vercel --prod
 
 Vercel serves only `dist/`: the HTML, CSS, browser entrypoint, and lesson modules. Tests, planning documents, and other repository files are excluded from deployment uploads. The hash-based lesson URLs require no server-side rewrites.
 
+### Optional Google Analytics 4 (disabled pending configuration)
+
+Tracking is **not live**: `measurementId` in `js/analytics-config.js` is empty. This is public browser configuration, not a secret; the existing build copies it into `dist/js/`. No Vercel environment variable is required.
+
+To activate after review:
+
+1. Obtain the real `G-...` measurement ID from the GA4 web stream for `https://codestories-eight.vercel.app`.
+2. In that stream, **disable Enhanced Measurement entirely** (including page changes, forms, site search, outbound clicks, downloads, and media). Disable Google signals, user-provided data collection, and advertising personalization; do not attach custom tags or event rules that collect user content. The client also disables advertising signals and advertising consent.
+3. Set `measurementId` to that real ID, run `npm run test:unit` and `npm run build`, and verify `dist/js/analytics-config.js` contains it. Commit the configuration through review; the normal Git-linked production deployment activates it. Do not substitute an example or placeholder ID.
+4. Only after an authorized deployment, verify a consenting production visit in GA4 Realtime. This integration's automated checks stub the tag and never send Google test traffic.
+
+Even when configured, the tag loads only on the exact HTTPS production origin, after the visitor enables **Optional page-view analytics** in the footer. Localhost, Vercel previews, custom domains, Do Not Track, and Global Privacy Control do not load it. Consent is not persisted and defaults off on every page load. Opting out disables the tag and clears its host-only session cookies; it does not erase data already received by Google.
+
+One explicit page view is queued per document, not per hash route or lesson. Its location is always `https://codestories-eight.vercel.app/`, its title is fixed, and its referrer is empty: query strings, hashes, arbitrary paths, and incoming referrers are not included. No custom events, learning records, answers, notes, search text, user IDs, or link destinations are collected. Google still processes browser/network information and may generate standard session/engagement metadata; this is not anonymous or a learning-outcome measure. Keep Enhanced Measurement off to preserve this boundary.
+
 ## Development checks
 
 ```bash
@@ -70,7 +85,7 @@ npx playwright install chromium
 - Search by title, number, pattern, topic, or company; combine coding-pattern, topic, and company dropdowns on the landing page, and reset them together
 - Selecting a topic narrows coding-pattern options, preserves a compatible selection, and automatically selects the sole related pattern. Topics with multiple approaches show all their related patterns rather than forcing a false one-to-one hierarchy
 - A Learn → Quiz → Flashcards guide operates on the currently filtered stories. Explicitly mark a story learned, resume the next story, answer and retry questions, or reveal and remember flashcards
-- Filters, learned markers, checked quiz answers, flashcard recall, and practice positions persist in browser-local storage. Quiz/flashcard answers stay hidden until revealed or previously checked; no data is sent to a server
+- Filters, learned markers, checked quiz answers, flashcard recall, and practice positions persist in browser-local storage. Quiz/flashcard answers stay hidden until revealed or previously checked; these learning records are not sent to a server
 - Reset this study set asks for confirmation and clears only the selected stories' learning/practice progress and paused walkthroughs; other stories, filters, and unrelated browser storage remain untouched
 - Stories are ordered by the curated 16 Grokking-inspired patterns, with Additional techniques for honest mappings outside them
 - Company tags are historical community reports with per-company source links, not verified current interview lists or hiring predictions
@@ -81,7 +96,7 @@ npx playwright install chromium
 - **Maximum Depth of Binary Tree** (104): recursive child-depth returns and four tree presets
 - **Image feed read path**: metadata-cache hit/miss/unavailable and CDN hit/miss, with separate metadata and image-byte paths
 - Accessible 2D walkthroughs with paused step navigation, replay, a clickable timeline, and reduced-motion support
-- Browser-local paused position and example/input; walkthrough and card-review markers are not mastery claims. No accounts, backend, analytics, automatic mastery grading, or adaptive forgetting model
+- Browser-local paused position and example/input; walkthrough and card-review markers are not mastery claims. No accounts, backend, automatic mastery grading, or adaptive forgetting model. Optional production-only GA4 page views remain disabled until configured and always require visitor opt-in
 
 Every animation records actual solver decisions and copies its state so stepping backward does not expose later mutations. The other stories use curated bounded presets rather than unrestricted input editors. The simple interface does not load the earlier optional 3D module.
 
